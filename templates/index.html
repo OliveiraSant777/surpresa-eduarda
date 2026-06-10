@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surpresa 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #1a0a2e, #2d1057, #1a0a2e);
+            color: white;
+            font-family: 'Georgia', serif;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            padding: 50px;
+            font-size: 2.5em;
+            color: #e091f5;
+            text-shadow: 0 0 20px #a040c0;
+            letter-spacing: 3px;
+        }
+
+        .coracao {
+            font-size: 1.5em;
+            animation: pulsar 1.2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulsar {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* CARROSEL */
+        .carrosel {
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            height: 400px;
+            margin: 40px auto;
+        }
+
+        .carrosel img {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid #e091f5;
+            box-shadow: 0 0 30px #a040c080;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .carrosel img.ativa {
+            opacity: 1;
+        }
+
+        .mensagem {
+            margin: 20px auto 50px;
+            max-width: 500px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #e8c8ff;
+            padding: 20px;
+            border: 1px solid #a040c060;
+            border-radius: 15px;
+            background: #ffffff10;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Para a Eduarda <span class="coracao">💜</span></h1>
+
+    <div class="carrosel">
+        <img src="{{ url_for('static', filename='fotos/foto_fofa.jpeg') }}" class="ativa">
+        <img src="{{ url_for('static', filename='fotos/Foto_sorrindo.jpeg') }}">
+        <img src="{{ url_for('static', filename='fotos/selfie.jpeg') }}">
+        <img src="{{ url_for('static', filename='fotos/foto_espelho.jpeg') }}">
+        <img src="{{ url_for('static', filename='fotos/foto_abracando.jpeg') }}">
+    </div>
+
+    <div class="mensagem">
+        Você é tão importante para mim, queria que você soubesse disso todos os dias. 💜
+    </div>
+
+    <audio autoplay loop>
+        <source src="{{ url_for('static', filename='musica/Bruninho e Gaga.mpeg')}}" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const fotos = document.querySelectorAll('.carrosel img');
+        let atual = 0;
+
+        setInterval(() => {
+            fotos[atual].classList.remove('ativa');
+            atual = (atual + 1) % fotos.length;
+            fotos[atual].classList.add('ativa');
+        }, 3000);
+    </script>
+
+</body>
+</html>
+        
+        
